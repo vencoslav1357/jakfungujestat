@@ -1,0 +1,10 @@
+.calculatorSection {
+  padding: 16px 0 64px 0;
+  width: 100%;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}

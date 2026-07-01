@@ -1,0 +1,241 @@
+.panel {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.header h2 {
+  font-size: 1.5rem;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+
+.header p {
+  font-size: 0.9rem;
+}
+
+.barsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: rgba(var(--background-raw), 0.3);
+  padding: 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--card-border);
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rowHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rowTitle {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-main);
+}
+
+.rowValue {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--text-main);
+}
+
+.bar {
+  width: 100%;
+  height: 16px;
+  background: var(--input-bg);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  border: 1px solid var(--card-border);
+}
+
+.barFill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width var(--transition-slow);
+}
+
+.bgTotal {
+  background: var(--secondary-gradient);
+}
+
+.bgGross {
+  background: var(--primary-gradient);
+}
+
+.bgNet {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.rowFooter {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.percentageBadge {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+}
+
+.percentageBadgeHighlight {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+}
+
+.breakdownCards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.breakdownCards h3 {
+  font-size: 1rem;
+  color: var(--text-main);
+}
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .cardGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.miniCard {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--card-border);
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.miniCard:hover {
+  transform: translateY(-2px);
+}
+
+.borderNet {
+  border-left: 4px solid #10b981;
+}
+.borderNet:hover {
+  border-color: #10b981;
+}
+
+.borderEmployer {
+  border-left: 4px solid var(--primary);
+}
+.borderEmployer:hover {
+  border-color: var(--primary);
+}
+
+.borderEmployee {
+  border-left: 4px solid var(--secondary);
+}
+.borderEmployee:hover {
+  border-color: var(--secondary);
+}
+
+.borderTax {
+  border-left: 4px solid #f59e0b;
+}
+.borderTax:hover {
+  border-color: #f59e0b;
+}
+
+.miniCardEmoji {
+  font-size: 1.5rem;
+}
+
+.miniCardText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.miniCardTitle {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.miniCardValue {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.miniCardPercent {
+  font-size: 0.75rem;
+  color: var(--text-dark);
+}
+
+.totalDeductionPanel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background: rgba(244, 63, 94, 0.05);
+  border: 1px dashed rgba(244, 63, 94, 0.2);
+  border-radius: var(--radius-md);
+  margin-top: 8px;
+}
+
+.deductionText span {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #f43f5e;
+  display: block;
+}
+
+.deductionText p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.deductionValueBlock {
+  text-align: right;
+}
+
+.deductionCZK {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: #f43f5e;
+  display: block;
+}
+
+.deductionPercent {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #f43f5e;
+  background: rgba(244, 63, 94, 0.15);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  display: inline-block;
+  margin-top: 4px;
+}
