@@ -1,0 +1,187 @@
+.panel {
+  padding: 28px;
+  margin-top: 32px;
+}
+
+.header {
+  margin-bottom: 24px;
+}
+
+.header h3 {
+  font-size: 1.35rem;
+  color: var(--text-main);
+  margin-bottom: 8px;
+}
+
+.header p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  max-width: 640px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 820px) {
+  .layout {
+    grid-template-columns: 1.5fr 1fr;
+    align-items: center;
+  }
+}
+
+.chartWrap {
+  min-width: 0;
+}
+
+.chart {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.grid {
+  stroke: var(--card-border);
+  stroke-width: 1;
+}
+
+.axisLabel {
+  fill: var(--text-dark);
+  font-size: 11px;
+  font-family: var(--font-body);
+}
+
+.depArea {
+  fill: var(--accent-topic);
+  opacity: 0.18;
+  transition: opacity 0.8s ease 0.15s;
+}
+
+.interestArea {
+  opacity: 0.9;
+  transition: opacity 0.8s ease 0.15s;
+}
+
+.valueLine {
+  fill: none;
+  stroke: var(--accent-topic);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  transition: stroke-dashoffset 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .depArea,
+  .interestArea,
+  .valueLine {
+    transition: none;
+  }
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sliderGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.sliderHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.sliderHead strong {
+  color: var(--text-main);
+  font-size: 1.05rem;
+}
+
+.sliderGroup .range-slider {
+  margin: 8px 0 0 0;
+}
+
+.results {
+  margin-top: 4px;
+  padding-top: 18px;
+  border-top: 1px solid var(--card-border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.resultRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.resultRow strong {
+  margin-left: auto;
+  color: var(--text-main);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+}
+
+.dotDeposited,
+.dotInterest {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.dotDeposited {
+  background: var(--accent-topic);
+  opacity: 0.3;
+}
+
+.dotInterest {
+  background: var(--accent-topic);
+}
+
+.resultTotal {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--card-border);
+}
+
+.resultTotal span {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.resultTotal strong {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.note {
+  margin-top: 22px;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text-dark);
+  border-left: 2px solid var(--card-border);
+  padding-left: 12px;
+}

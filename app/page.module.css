@@ -1,0 +1,262 @@
+.main {
+  flex: 1;
+  padding-bottom: 64px;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  text-align: center;
+  padding: 80px 0 40px 0;
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+}
+
+/* Ambient floating glows behind the hero copy */
+.heroOrbs {
+  position: absolute;
+  inset: -40px 0 0 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.5;
+}
+
+.orb1 {
+  width: 320px;
+  height: 320px;
+  top: -20px;
+  left: 8%;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.35), transparent 70%);
+  animation: drift 16s ease-in-out infinite;
+}
+
+.orb2 {
+  width: 260px;
+  height: 260px;
+  top: 40px;
+  right: 6%;
+  background: radial-gradient(circle, rgba(13, 148, 136, 0.3), transparent 70%);
+  animation: drift 20s ease-in-out infinite reverse;
+}
+
+.orb3 {
+  width: 220px;
+  height: 220px;
+  top: 120px;
+  left: 40%;
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.22), transparent 70%);
+  animation: drift 24s ease-in-out infinite;
+}
+
+/* Staggered entrance for hero copy */
+.heroReveal {
+  opacity: 0;
+  animation: heroIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes heroIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Slowly shifting gradient on the highlighted headline */
+.heroGradient {
+  background-size: 200% auto;
+  animation: gradientShift 6s linear infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroReveal {
+    opacity: 1;
+    animation: none;
+  }
+  .orb {
+    animation: none;
+  }
+  .heroGradient {
+    animation: none;
+  }
+}
+
+.badge {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--primary);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  line-height: 1.15;
+  color: var(--text-main);
+  letter-spacing: -0.03em;
+}
+
+@media (min-width: 768px) {
+  .hero h1 {
+    font-size: 3.8rem;
+  }
+}
+
+.hero p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  max-width: 600px;
+}
+
+/* Educational Content Section */
+.infoSection {
+  padding: 64px 0;
+  margin-top: 32px;
+}
+
+.sectionHeader {
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.sectionHeader h2 {
+  font-size: 2rem;
+  color: var(--text-main);
+  margin-bottom: 12px;
+}
+
+.sectionHeader p {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+@media (min-width: 768px) {
+  .infoGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.infoCard {
+  padding: 32px;
+  height: 100%;
+}
+
+.infoCardEmoji {
+  font-size: 2.2rem;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.infoCard h3 {
+  font-size: 1.25rem;
+  color: var(--text-main);
+  margin-bottom: 12px;
+}
+
+.infoCard p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+/* FAQ Accordion Section */
+.faqSection {
+  padding: 64px 0;
+}
+
+.faqList {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.faqItem {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.faqQuestion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 20px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--text-main);
+  transition: all var(--transition-fast);
+}
+
+.faqQuestion:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.faqIcon {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  transition: transform var(--transition-normal);
+}
+
+.faqItemOpen .faqIcon {
+  transform: rotate(180deg);
+}
+
+.faqAnswer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height var(--transition-normal) ease-out;
+}
+
+.faqAnswerOpen {
+  max-height: 500px;
+  transition: max-height var(--transition-normal) ease-in;
+}
+
+.faqAnswerContent {
+  padding: 0 20px 20px 20px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  border-top: 1px solid transparent;
+}
+
+.faqAnswerContent p {
+  margin-bottom: 12px;
+}
+
+.faqAnswerContent p:last-child {
+  margin-bottom: 0;
+}
