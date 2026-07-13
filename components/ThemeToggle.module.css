@@ -1,0 +1,37 @@
+.toggleBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  color: var(--text-main);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-normal);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.toggleBtn:hover {
+  transform: scale(1.08) rotate(15deg);
+  border-color: var(--card-hover-border);
+  box-shadow: var(--shadow-md), 0 0 10px var(--card-glow);
+  color: var(--primary);
+}
+
+.toggleBtn:active {
+  transform: scale(0.95);
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  transition: transform var(--transition-normal);
+}
+
+.toggleBtn:hover .icon {
+  transform: rotate(30deg);
+}

@@ -1,0 +1,212 @@
+.panel {
+  padding: 28px;
+  margin-top: 32px;
+}
+
+.header {
+  margin-bottom: 24px;
+}
+
+.header h3 {
+  font-size: 1.35rem;
+  color: var(--text-main);
+  margin-bottom: 8px;
+}
+
+.header p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  max-width: 640px;
+}
+
+.stage {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 0 4px;
+  min-height: 150px;
+}
+
+.node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  flex: 0 0 auto;
+  width: 30%;
+  max-width: 180px;
+}
+
+.workers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  justify-content: center;
+  max-width: 130px;
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+
+.worker {
+  animation: float 4s ease-in-out infinite;
+}
+
+.pot {
+  font-size: 3rem;
+  line-height: 1;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.3));
+}
+
+.pensioner {
+  font-size: 2.6rem;
+  line-height: 1;
+}
+
+.nodeLabel {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  margin-top: 4px;
+}
+
+.nodeSub {
+  font-size: 0.75rem;
+  color: var(--text-dark);
+}
+
+.flow {
+  position: relative;
+  flex: 1 1 auto;
+  height: 40px;
+  overflow: hidden;
+  align-self: flex-start;
+  margin-top: 24px;
+  border-top: 2px dashed var(--card-border);
+}
+
+.coin {
+  position: absolute;
+  top: -14px;
+  left: 0;
+  font-size: 0.9rem;
+  animation: coinFlow 1.6s linear infinite;
+  opacity: 0;
+}
+
+@keyframes coinFlow {
+  0% {
+    left: -6%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--card-border);
+}
+
+@media (min-width: 720px) {
+  .controls {
+    grid-template-columns: 1.4fr 1fr;
+    align-items: center;
+  }
+}
+
+.sliderGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.sliderHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.sliderHead strong {
+  color: var(--text-main);
+  font-size: 1.1rem;
+}
+
+.sliderGroup .range-slider {
+  margin: 8px 0 6px 0;
+}
+
+.scaleHint {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--text-dark);
+}
+
+.gauge {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gaugeLabel {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.gaugeValue {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 2.4rem;
+  line-height: 1;
+  transition: color 0.3s ease;
+}
+
+.gaugeTrack {
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: var(--input-bg);
+  overflow: hidden;
+}
+
+.gaugeFill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease;
+}
+
+.note {
+  margin-top: 22px;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text-dark);
+  border-left: 2px solid var(--card-border);
+  padding-left: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coin {
+    display: none;
+  }
+  .worker {
+    animation: none;
+  }
+}
